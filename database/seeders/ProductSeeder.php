@@ -14,7 +14,8 @@ class ProductSeeder extends Seeder
     public function run(): void
     {
         // Hapus semua data produk yang ada sebelumnya untuk menghindari duplikasi
-        Product::truncate();
+        // Gunakan delete() karena truncate() tidak bisa digunakan dengan foreign key constraint
+        Product::query()->delete();
 
         // Definisikan data produk yang akan dimasukkan
         $products = [

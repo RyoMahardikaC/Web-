@@ -18,9 +18,9 @@ class RegisteredUserController extends Controller
     /**
      * Show the registration page.
      */
-    public function create(): Response
+    public function create()
     {
-        return Inertia::render('auth/Register');
+        return view('auth.register');
     }
 
     /**
@@ -48,6 +48,6 @@ class RegisteredUserController extends Controller
 
         $request->session()->regenerate();
 
-        return to_route('dashboard');
+        return to_route('products.index');
     }
 }

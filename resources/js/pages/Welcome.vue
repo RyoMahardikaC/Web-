@@ -9,7 +9,7 @@ defineProps({
 </script>
 
 <template>
-    <Head title="Welcome to WarungVOC">
+    <Head title="Welcome to WarungVOC" />
 
     <div class="bg-gray-50 text-gray-800 min-h-screen">
         <!-- Navbar -->

@@ -14,11 +14,13 @@ class ProductController extends Controller
      */
     public function index()
     {
-        // Mengambil semua data produk, diurutkan dari yang terbaru, dan dibagi per 10 item per halaman
-        $products = Product::latest()->paginate(10);
+        // Mengambil semua data produk, diurutkan dari yang terbaru
+        $products = Product::latest()->get();
 
-        // Mengembalikan view 'products.index' dengan data produk
-        return view('products.index', compact('products'));
+        // Mengembalikan view dengan data produk
+        return view('products.index', [
+            'products' => $products
+        ]);
     }
 
     /*
@@ -36,94 +38,78 @@ public function store(Request $request)
 {
     // Validasi input dari form
     $request->validate([
-        'image'       => 'nullable|required|image|mimes:jpeg,jpg,png|max:2048',
         'name'        => 'required|min:5',
         'description' => 'required|min:10',
         'price'       => 'required|numeric|min:0',
         'stock'       => 'required|numeric|min:0'
     ]);
 
-    // Upload gambar
-    $imagePath = null;
-    if ($request->hasFile('image')) {
-        $image      = $request->file('image');
-        $imagePath  = $image->store('products', 'public'); // Menyimpan ke storage/app/public/products
-    }
-
-    // Simpan data produk ke database
+    // Buat produk baru
     Product::create([
-        'image'       => $imagePath,
+        'image'       => null, // Untuk sementara tanpa image
         'name'        => $request->name,
         'description' => $request->description,
         'price'       => $request->price,
         'stock'       => $request->stock
     ]);
 
-    return redirect()->route('products.index')->with(['success' => 'Produk berhasil ditambahkan!']);
+    // Redirect ke halaman produk dengan pesan sukses
+    return redirect()->route('products.index')->with('success', 'Product created successfully!');
 }
 
+    /*
+     * Menampilkan detail produk.
+     */
+    public function show(Product $product)
+    {
+        return view('products.show', [
+            'product' => $product
+        ]);
+    }
 
     /*
      * Menampilkan form untuk mengedit produk.
      */
     public function edit(Product $product)
     {
-        return view('products.edit', compact('product'));
+        return view('products.edit', [
+            'product' => $product
+        ]);
     }
-
 
     /*
      * Mengupdate data produk di dalam database.
      */
-public function update(Request $request, Product $product)
-{
-    $request->validate([
-        'image'       => 'nullable|image|mimes:jpeg,jpg,png|max:2048',
-        'name'        => 'required|min:5',
-        'description' => 'required|min:10',
-        'price'       => 'required|numeric|min:0',
-        'stock'       => 'required|numeric|min:0'
-    ]);
+    public function update(Request $request, Product $product)
+    {
+        $request->validate([
+            'name'        => 'required|min:5',
+            'description' => 'required|min:10',
+            'price'       => 'required|numeric|min:0',
+            'stock'       => 'required|numeric|min:0'
+        ]);
 
-    $data = [
-        'name'        => $request->name,
-        'description' => $request->description,
-        'price'       => $request->price,
-        'stock'       => $request->stock
-    ];
+        // Update produk
+        $product->update([
+            'name'        => $request->name,
+            'description' => $request->description,
+            'price'       => $request->price,
+            'stock'       => $request->stock
+        ]);
 
-    if ($request->hasFile('image')) {
-        // Hapus file lama
-        if ($product->image && Storage::disk('public')->exists($product->image)) {
-            Storage::disk('public')->delete($product->image);
-        }
-
-        // Upload file baru
-        $data['image'] = $request->file('image')->store('products', 'public');
+        // Redirect ke halaman produk dengan pesan sukses
+        return redirect()->route('products.index')->with('success', 'Product updated successfully!');
     }
-
-    $product->update($data);
-
-    return redirect()->route('products.index')->with(['success' => 'Data Berhasil Diubah!']);
-}
 
     /*
      * Menghapus data produk dari database.
      */
     public function destroy(Product $product)
-
     {
-        if ($product->image && Storage::disk('public')->exists($product->image)) {
-            Storage::disk('public')->delete($product->image);
-    
-        }
-        // Hapus gambar dari storage
-       // Storage::delete('public/products/'. $product->image);
-
         // Hapus data produk dari database
         $product->delete();
 
         // Redirect ke halaman index dengan pesan sukses
-        return redirect()->route('products.index')->with(['success' => 'Data Berhasil Dihapus!']);
+        return redirect()->route('products.index')->with('success', 'Product deleted successfully!');
     }
 }

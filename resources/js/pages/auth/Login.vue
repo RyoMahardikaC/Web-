@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import AuthBase from '@/layouts/auth/AuthSimpleLayout.vue';
 import { register } from '@/routes';
 import { request } from '@/routes/password';
 import { Form, Head } from '@inertiajs/vue3';
@@ -19,11 +18,11 @@ defineProps<{
 </script>
 
 <template>
-    <AuthBase class="bg-gray-50 min-h-screen flex items-center justify-center">
+    <div class="bg-gray-50 min-h-screen flex items-center justify-center">
         <Head title="Log in" />
 
         <div class="bg-white shadow-lg rounded-lg p-8 w-full max-w-md">
-            <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Log in to your account</h2>
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Log in to your accountojwju</h2>
 
             <div v-if="status" class="mb-4 text-center text-sm font-medium text-green-600">
                 {{ status }}
@@ -101,5 +100,5 @@ defineProps<{
                 </div>
             </Form>
         </div>
-    </AuthBase>
+    </div>
 </template>
