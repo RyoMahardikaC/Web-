@@ -7,7 +7,15 @@
         "dev": "vite",
         "format": "prettier --write resources/",
         "format:check": "prettier --check resources/",
-        "lint": "eslint . --fix"
+        "lint": "eslint . --fix",
+        "cypress:open": "cypress open",
+        "cypress:run": "cypress run",
+        "test": "cypress run",
+        "test:open": "cypress open",
+        "test:auth": "cypress run --spec 'cypress/e2e/auth.cy.ts'",
+        "test:products": "cypress run --spec 'cypress/e2e/products-crud.cy.ts'",
+        "test:homepage": "cypress run --spec 'cypress/e2e/homepage.cy.ts'",
+        "test:integration": "cypress run --spec 'cypress/e2e/integration.cy.ts'"
     },
     "devDependencies": {
         "@eslint/js": "^9.19.0",
